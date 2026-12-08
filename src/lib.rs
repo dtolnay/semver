@@ -187,6 +187,17 @@ pub struct VersionReq {
 
 /// A pair of comparison operator and partial version, such as `>=1.2`. Forms
 /// one piece of a VersionReq.
+///
+/// # Invariants
+///
+/// A `Comparator` parsed by [`VersionReq`] satisfies:
+///
+/// - `patch.is_some()` implies `minor.is_some()`.
+/// - `!pre.is_empty()` implies `patch.is_some()`.
+///
+/// These invariants are not enforced for values constructed directly through
+/// the public fields. Parsing never produces a comparator that violates them;
+/// matching a manually constructed one is unspecified.
 #[derive(Clone, Eq, PartialEq, Hash, Debug)]
 pub struct Comparator {
     pub op: Op,
