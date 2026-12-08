@@ -1,6 +1,7 @@
 use crate::parse::Error;
 use core::fmt::{self, Debug, Display};
 
+#[derive(PartialEq, Eq)]
 pub(crate) enum ErrorKind {
     Empty,
     UnexpectedEnd(Position),
