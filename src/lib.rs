@@ -200,6 +200,11 @@ pub struct Comparator {
 
 /// SemVer comparison operator: `=`, `>`, `>=`, `<`, `<=`, `~`, `^`, `*`.
 ///
+/// The equivalences below apply to each comparator on its own. They do not
+/// imply that a partial comparator and its fully specified form are
+/// interchangeable inside a multi-comparator requirement that involves
+/// pre-release versions. See [`VersionReq::matches`] for that rule.
+///
 /// # Op::Exact
 /// - &ensp;**`=I.J.K`**&emsp;&mdash;&emsp;exactly the version I.J.K
 /// - &ensp;**`=I.J`**&emsp;&mdash;&emsp;equivalent to `>=I.J.0, <I.(J+1).0`
@@ -510,6 +515,19 @@ impl VersionReq {
 
     /// Evaluate whether the given `Version` satisfies the version requirement
     /// described by `self`.
+    ///
+    /// A pre-release version is only matched when at least one comparator has
+    /// an explicit pre-release with the same major, minor, and patch version.
+    /// This means the equivalences in [`Op`] cannot always be used to substitute
+    /// a partial comparator for a fully specified one inside a multi-comparator
+    /// requirement.
+    ///
+    /// ```
+    /// # use semver::{Version, VersionReq};
+    /// let beta = Version::parse("1.0.0-beta").unwrap();
+    /// assert!(VersionReq::parse(">1.0.0-alpha, <1.0.0").unwrap().matches(&beta));
+    /// assert!(!VersionReq::parse(">1.0.0-alpha, <1.0").unwrap().matches(&beta));
+    /// ```
     pub fn matches(&self, version: &Version) -> bool {
         eval::matches_req(self, version)
     }
