@@ -241,7 +241,9 @@ pub struct Comparator {
 /// - &ensp;**`^I`**&emsp;&mdash;&emsp;equivalent to `=I`
 ///
 /// # Op::Wildcard
-/// - &ensp;**`I.J.*`**&emsp;&mdash;&emsp;equivalent to `=I.J`
+/// The wildcard character may be written as `*`, `x`, or `X`; all three are
+/// equivalent.
+/// - &ensp;**`I.J.*`**&ensp;(or **`I.J.x`**, **`I.J.X`**)&emsp;&mdash;&emsp;equivalent to `=I.J`
 /// - &ensp;**`I.*`**&ensp;or&ensp;**`I.*.*`**&emsp;&mdash;&emsp;equivalent to `=I`
 #[derive(Copy, Clone, Eq, PartialEq, Hash, Debug)]
 #[non_exhaustive]
