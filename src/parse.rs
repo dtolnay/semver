@@ -6,6 +6,8 @@ use core::str::FromStr;
 
 /// Error parsing a SemVer version or version requirement.
 ///
+/// Two errors compare equal when they have the same kind and position.
+///
 /// # Example
 ///
 /// ```
@@ -148,6 +150,14 @@ impl Error {
         Error { kind }
     }
 }
+
+impl PartialEq for Error {
+    fn eq(&self, other: &Self) -> bool {
+        self.kind == other.kind
+    }
+}
+
+impl Eq for Error {}
 
 impl Op {
     const DEFAULT: Self = Op::Caret;
